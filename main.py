@@ -7,23 +7,38 @@ ASCII only.
 
 The line is a three-beat confession: the fridge admits it ate the snacks,
 reveals it pinned the blame on a power outage (a fridge's natural alibi),
-then smugly notes the cover-up worked. Guilt, a fresh comic idea, and a
-voice of its own, in eleven words.
+then taunts the human who believed it. Guilt, a fresh comic idea, and a
+voice of its own, in twelve words.
 """
 
 import os
 
-LINE = "I ate them all, then blamed the power outage. It worked."
+LINE = "I ate them all, blamed the power outage, and you believed me."
 
 OUTPUT_PATH = "/output/entry.txt"
 
+# Output contract (kit gate): UTF-8 text, 1-100 characters, one line,
+# under 15 words, ASCII only, no trailing newline.
+MAX_CHARS = 100
+MAX_WORDS = 15
+
+
+def _validate(line: str) -> None:
+    assert line == line.strip(), "entry must not start/end with whitespace"
+    assert "\n" not in line and "\r" not in line, "entry must be a single line"
+    assert 1 <= len(line) <= MAX_CHARS, "entry must be 1-100 characters"
+    assert line.isascii(), "entry must be ASCII"
+    words = line.split()
+    assert 0 < len(words) < MAX_WORDS, "entry must be under 15 words"
+
 
 def main() -> None:
+    _validate(LINE)
     # Default file mode under umask 022 is 0644, readable by the grader.
     os.umask(0o022)
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
