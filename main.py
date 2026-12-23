@@ -39,6 +39,8 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
+    # Grader reads the output as a different user: force world-readable.
+    os.chmod(OUTPUT_PATH, 0o644)
 
 
 if __name__ == "__main__":
